@@ -3,6 +3,7 @@
 
 #include "Components/SEquipmentComponent.h"
 #include "Net/UnrealNetwork.h"
+#include "SGameplayStatics.h"
 
 // Sets default values for this component's properties
 USEquipmentComponent::USEquipmentComponent()
@@ -33,26 +34,6 @@ void USEquipmentComponent::BeginPlay()
 	
 }
 
-TArray<EItemID> USEquipmentComponent::GetIDsFromBitmask(uint8 Bitmask) const
-{
-	TArray<EItemID> ActiveIDs;
-	const UEnum* EnumPtr = StaticEnum<EItemID>();
-	if (!EnumPtr) return ActiveIDs;
-
-	// NumEnums() - 1 skips the auto-generated _MAX entry
-	for (int32 i = 0; i < EnumPtr->NumEnums() - 1; ++i)
-	{
-		int64 Value = EnumPtr->GetValueByIndex(i);
-
-		if (Value != 0 && (Bitmask & Value) == Value)
-		{
-			ActiveIDs.Add(static_cast<EItemID>(Value));
-		}
-	}
-
-	return ActiveIDs;
-}
-
 bool USEquipmentComponent::TryEquipItem(uint8 ItemSlots)
 {
 	if (IsSlotEquipped(ItemSlots))
@@ -62,7 +43,7 @@ bool USEquipmentComponent::TryEquipItem(uint8 ItemSlots)
 	else
 	{
 		EquippedSlots |= ItemSlots;
-		TArray<EItemID> ItemSlotIDs = GetIDsFromBitmask(ItemSlots);
+		TArray<EItemID> ItemSlotIDs = USGameplayStatics::GetIDsFromBitmask(ItemSlots);
 
 		return true;
 	}

@@ -18,6 +18,7 @@ class SHOWPROJECT_API USAbilitySystemComponent : public UAbilitySystemComponent
 public:
 
 	void AddCharacterAbilities(const TArray<TSubclassOf<USGameplayAbility>>& StartupAbilities);
+	void AddCharacterAbility(const TSubclassOf<USGameplayAbility>& AbilityClass);
 	
 	void AbilityActorInfoSet();
 

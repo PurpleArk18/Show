@@ -16,7 +16,7 @@ USInventoryComponent::USInventoryComponent()
 	// ...
 }
 
-USInventoryComponent::USInventoryComponent(TMap<EItemID, int> StartItems)
+USInventoryComponent::USInventoryComponent(TMap<FGameplayTag, int> StartItems)
 {
 	PrimaryComponentTick.bCanEverTick = false;
 	SetIsReplicatedByDefault(true);
@@ -34,7 +34,7 @@ void USInventoryComponent::BeginPlay()
 	
 }
 
-void USInventoryComponent::AddItem(EItemID item)
+void USInventoryComponent::AddItem(FGameplayTag item)
 {
 	if (ItemContainer.Num() < MaxCapacity)
 	{
@@ -49,7 +49,7 @@ void USInventoryComponent::AddItem(EItemID item)
 	}
 }
 
-void USInventoryComponent::RemoveItem(EItemID item)
+void USInventoryComponent::RemoveItem(FGameplayTag item)
 {
 	if (ItemContainer.Contains(item))
 	{
@@ -64,7 +64,7 @@ void USInventoryComponent::RemoveItem(EItemID item)
 	}
 }
 
-bool USInventoryComponent::HasItem(EItemID item)
+bool USInventoryComponent::HasItem(FGameplayTag item)
 {
 	return ItemContainer.Contains(item);
 }
@@ -84,7 +84,7 @@ void USInventoryComponent::IncreaseMaxCapacity(int AmountToIncrease)
 	MaxCapacity += AmountToIncrease;
 }
 
-TMap<EItemID, int> USInventoryComponent::GetCurrentItems() const
+TMap<FGameplayTag, int> USInventoryComponent::GetCurrentItems() const
 {
 	return ItemContainer;
 }

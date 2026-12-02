@@ -39,7 +39,5 @@ protected:
 
 	UPROPERTY(Replicated, meta = (BitMask, BitmaskEnum = "/Script/ShowProject.EItemSlot"))
 	uint8 EquippedSlots;
-
-	TArray<EItemID> GetIDsFromBitmask(uint8 Bitmask) const;
 	
 };

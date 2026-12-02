@@ -7,6 +7,7 @@
 #include "SEquippable.generated.h"
 
 class ASBaseCharacter;
+class USStorableData;
 // This class does not need to be modified.
 UINTERFACE(MinimalAPI)
 class USEquippable : public UInterface
@@ -24,6 +25,9 @@ class SHOWPROJECT_API ISEquippable
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
 
-	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void Equip(ASBaseCharacter* Target);
+
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+	USStorableData* GetStorableData();
 };

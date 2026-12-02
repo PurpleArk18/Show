@@ -16,4 +16,7 @@ class SHOWPROJECT_API ASEquippableItem : public ASBaseItem, public ISEquippable,
 {
 	GENERATED_BODY()
 	
+public:
+
+
 };

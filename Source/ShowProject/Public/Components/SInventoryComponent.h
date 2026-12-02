@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Data/SItemsDataTypes.h"
+#include "GameplayTagContainer.h"
 #include "SInventoryComponent.generated.h"
 
 
@@ -17,7 +18,7 @@ public:
 	// Sets default values for this component's properties
 	USInventoryComponent();
 
-	USInventoryComponent(TMap<EItemID, int> StartItems);
+	USInventoryComponent(TMap<FGameplayTag, int> StartItems);
 
 protected:
 	UPROPERTY(Replicated)
@@ -26,15 +27,15 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-	TMap<EItemID, int> ItemContainer = TMap<EItemID, int>();
+	TMap<FGameplayTag, int> ItemContainer = TMap<FGameplayTag, int>();
 
 public:	
 
-	void AddItem(EItemID item);
+	void AddItem(FGameplayTag item);
 
-	void RemoveItem(EItemID item);
+	void RemoveItem(FGameplayTag item);
 
-	bool HasItem(EItemID item); 
+	bool HasItem(FGameplayTag item); 
 	
 	UFUNCTION(BlueprintCallable)
 	int GetMaxCapacity() const;
@@ -46,5 +47,5 @@ public:
 	void IncreaseMaxCapacity(int AmountToIncrease);
 
 	UFUNCTION(BlueprintCallable)
-	TMap<EItemID, int> GetCurrentItems() const;
+	TMap<FGameplayTag, int> GetCurrentItems() const;
 };

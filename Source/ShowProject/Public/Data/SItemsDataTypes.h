@@ -50,6 +50,5 @@ enum class EItemSlot : uint8
 	SHIELD = 1 << 5,
 	RING = 1 << 6,
 	AMULET = 1 << 7,
-	// Add more item slots as needed
 };
 ENUM_CLASS_FLAGS(EItemSlot);

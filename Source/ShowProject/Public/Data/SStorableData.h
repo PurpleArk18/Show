@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "Data/SItemsDataTypes.h"
+#include "GameplayTagContainer.h"
 #include "SStorableData.generated.h"
 
 class UTexture2D;
@@ -19,7 +20,7 @@ class SHOWPROJECT_API USStorableData : public UDataAsset
 public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Storage")
-	EItemID StorageID;
+	FGameplayTag StorageID;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Storage")
 	TObjectPtr<UTexture2D> StorageIcon;

@@ -41,4 +41,35 @@ void FSGameplayTags::InitializeGameplayTags()
 	GameplayTags.Abilities_Projectile_Explosive = MAKETAG("Abilities.Projectile.Explosive");
 
 	GameplayTags.Status_InCooldown = MAKETAG("Status.InCooldown");
+	GameplayTags.Items_Weapon = MAKETAG("Items.Weapon");
+	GameplayTags.Items_Weapon_Sword_WoodenSword = MAKETAG("Items.Weapon.Sword.WoodenSword");
+	GameplayTags.Items_Weapon_Sword_IronSword = MAKETAG("Items.Weapon.Sword.IronSword");
+	GameplayTags.Items_Weapon_Sword_SteelSword = MAKETAG("Items.Weapon.Sword.SteelSword");
+	GameplayTags.Items_Armor = MAKETAG("Items.Armor");
+	GameplayTags.Items_Armor_LeatherArmor = MAKETAG("Items.Armor.LeatherArmor");
+	GameplayTags.Items_Armor_IronArmor = MAKETAG("Items.Armor.IronArmor");
+	GameplayTags.Items_Armor_SteelArmor = MAKETAG("Items.Armor.SteelArmor");
+	GameplayTags.Items_Potion = MAKETAG("Items.Potion");
+	GameplayTags.Items_Potion_Health_Small_SmallHealthPotion = MAKETAG("Items.Potion.Health.Small.SmallHealthPotion");
+	GameplayTags.Items_Potion_Health_Medium_MediumHealthPotion = MAKETAG("Items.Potion.Health.Medium.MediumHealthPotion");
+	GameplayTags.Items_Potion_Health_Large_LargeHealthPotion = MAKETAG("Items.Potion.Health.Large.LargeHealthPotion");
+	GameplayTags.Items_Potion_Health_Maximum_MaximumHealthPotion = MAKETAG("Items.Potion.Health.Maximum.MaximumHealthPotion");
+	GameplayTags.Items_Potion_Mana_Small_SmallManaPotion = MAKETAG("Items.Potion.Mana.Small.SmallManaPotion");
+	GameplayTags.Items_Potion_Mana_Medium_MediumManaPotion = MAKETAG("Items.Potion.Mana.Medium.MediumManaPotion");
+	GameplayTags.Items_Potion_Mana_Large_LargeManaPotion = MAKETAG("Items.Potion.Mana.Large.LargeManaPotion");
+	GameplayTags.Items_Potion_Mana_Maximum_MaximumManaPotion = MAKETAG("Items.Potion.Mana.Maximum.MaximumManaPotion");
+	GameplayTags.Items_Shield = MAKETAG("Items.Shield");
+	GameplayTags.Items_Shield_WoodenShield = MAKETAG("Items.Shield.WoodenShield");
+	GameplayTags.Items_Shield_IronShield = MAKETAG("Items.Shield.IronShield");
+	GameplayTags.Items_Shield_SteelShield = MAKETAG("Items.Shield.SteelShield");
+	GameplayTags.Items_Helmet = MAKETAG("Items.Helmet");
+	GameplayTags.Items_Helmet_LeatherHelmet = MAKETAG("Items.Helmet.LeatherHelmet");
+	GameplayTags.Items_Helmet_IronHelmet = MAKETAG("Items.Helmet.IronHelmet");
+	GameplayTags.Items_Helmet_SteelHelmet = MAKETAG("Items.Helmet.SteelHelmet");
+	GameplayTags.Items_Ring = MAKETAG("Items.Ring");
+	GameplayTags.Items_Ring_SilverRing = MAKETAG("Items.Ring.SilverRing");
+	GameplayTags.Items_Ring_GoldRing = MAKETAG("Items.Ring.GoldRing");
+	GameplayTags.Items_Amulet = MAKETAG("Items.Amulet");
+	GameplayTags.Items_Amulet_SilverAmulet = MAKETAG("Items.Amulet.SilverAmulet");
+	GameplayTags.Items_Amulet_GoldAmulet = MAKETAG("Items.Amulet.GoldAmulet");
 }

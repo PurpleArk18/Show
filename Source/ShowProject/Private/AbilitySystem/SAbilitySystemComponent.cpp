@@ -8,12 +8,17 @@ void USAbilitySystemComponent::AddCharacterAbilities(const TArray<TSubclassOf<US
 {
 	for (const TSubclassOf<USGameplayAbility> AbilityClass : StartupAbilities)
 	{
-		FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass, 1);
-		if (const USGameplayAbility* SAbility = Cast<USGameplayAbility>(AbilitySpec.Ability))
-		{
-			AbilitySpec.GetDynamicSpecSourceTags().AddTag(SAbility->StartupInputTag);
-			GiveAbility(AbilitySpec);
-		}
+		AddCharacterAbility(AbilityClass);
+	}
+}
+
+void USAbilitySystemComponent::AddCharacterAbility(const TSubclassOf<USGameplayAbility>& AbilityClass)
+{
+	FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(AbilityClass, 1);
+	if (const USGameplayAbility* SAbility = Cast<USGameplayAbility>(AbilitySpec.Ability))
+	{
+		AbilitySpec.GetDynamicSpecSourceTags().AddTag(SAbility->StartupInputTag);
+		GiveAbility(AbilitySpec);
 	}
 }
 

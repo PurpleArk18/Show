@@ -13,6 +13,7 @@ class USAttributeSet;
 struct FOnAttributeChangeData;
 class USGameplayAbility;
 class USInventoryComponent;
+class USAbilityData;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnCreditsChangedSignature, ASPlayerState*, PlayerState, int32, NewCredits, int32, Delta);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnXPChangedSignature, ASPlayerState*, PlayerState, int32, NewXP, int32, Delta);
@@ -63,7 +64,7 @@ public:
 	USInventoryComponent* GetInventoryComponent() const;
 
 	UPROPERTY(BlueprintReadOnly, EditDefaultsOnly)
-	TArray<TSubclassOf<USGameplayAbility>> StartingAbilities;
+	TArray<USAbilityData*> StartingAbilitiesData;
 
 	UFUNCTION(BlueprintCallable, Category = "Credits")
 	int32 GetCredits() const;

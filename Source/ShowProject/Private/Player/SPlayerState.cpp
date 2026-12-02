@@ -7,7 +7,8 @@
 #include "Net/UnrealNetwork.h"
 #include "GameFramework/Pawn.h"
 #include "GameplayEffectTypes.h"
-
+#include "Data/SAbilityData.h"
+#include "AbilitySystem/Abilities/SGameplayAbility.h"
 
 
 ASPlayerState::ASPlayerState()
@@ -55,7 +56,14 @@ void ASPlayerState::BeginPlay()
 	if (HasAuthority())
 	{
 		AbilitySystemComponent->InitAbilityActorInfo(this, GetPawn());
-		AbilitySystemComponent->AddCharacterAbilities(StartingAbilities);
+		for (USAbilityData* AbilityData : StartingAbilitiesData)
+		{
+			if (AbilityData && AbilityData->AbilityClass)
+			{
+				AbilitySystemComponent->AddCharacterAbility(AbilityData->AbilityClass);
+			}
+		}
+		
 	}
 }
 
